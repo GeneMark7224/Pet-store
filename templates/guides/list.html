@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Care Guides - ExotiCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1>Exotic Pet Care Guides</h1>
+            <p class="lead">Learn how to properly care for your exotic pets with our comprehensive guides.</p>
+        </div>
+        <div class="col-md-4">
+            <form method="get" class="d-flex">
+                <select class="form-select me-2" name="category" onchange="this.form.submit()">
+                    <option value="">All Categories</option>
+                    {% for category in categories %}
+                    <option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for guide in guides %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ guide.title }}</h5>
+                    <p class="card-text">
+                        <span class="badge bg-primary">{{ guide.category.name }}</span>
+                        <span class="text-muted ms-2">
+                            <i class="fas fa-user me-1"></i>{{ guide.author.user.username }}
+                            <i class="fas fa-eye ms-3 me-1"></i>{{ guide.views }} views
+                        </span>
+                    </p>
+                    <p class="card-text">{{ guide.content|truncatewords:50 }}</p>
+                    <div class="text-muted small mb-3">
+                        Last updated: {{ guide.updated_at|date:"M d, Y" }}
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'guide_detail' guide.id %}" class="btn btn-outline-primary">
+                        Read Full Guide
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center py-5">
+                <i class="fas fa-book fa-3x mb-3"></i>
+                <h4>No care guides available</h4>
+                <p>Check back soon for new guides or contact us to suggest topics.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="card mt-5">
+        <div class="card-header bg-primary-custom text-white">
+            <h5 class="mb-0">
+                <i class="fas fa-lightbulb me-2"></i>Care Guide Topics
+            </h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6><i class="fas fa-dragon text-primary me-2"></i>Reptiles</h6>
+                    <ul>
+                        <li>Habitat setup</li>
+                        <li>Temperature control</li>
+                        <li>Feeding schedules</li>
+                        <li>Health monitoring</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6><i class="fas fa-dove text-primary me-2"></i>Birds</h6>
+                    <ul>
+                        <li>Cage requirements</li>
+                        <li>Diet and nutrition</li>
+                        <li>Social needs</li>
+                        <li>Common illnesses</li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h6><i class="fas fa-frog text-primary me-2"></i>Amphibians</h6>
+                    <ul>
+                        <li>Humidity control</li>
+                        <li>Water quality</li>
+                        <li>Handling guidelines</li>
+                        <li>Breeding basics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

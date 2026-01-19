@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ pet.name }} - ExotiCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <!-- Pet Images -->
+        <div class="col-md-6 mb-4">
+            {% if pet.image %}
+            <img src="{{ pet.image.url }}" class="img-fluid rounded shadow" alt="{{ pet.name }}">
+            {% else %}
+            <img src="https://via.placeholder.com/600x400?text=No+Image" class="img-fluid rounded" alt="No image">
+            {% endif %}
+        </div>
+        
+        <!-- Pet Details -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h1 class="card-title">{{ pet.name }}</h1>
+                            <span class="badge {% if pet.status == 'available' %}bg-success{% else %}bg-danger{% endif %}">
+                                {{ pet.status|title }}
+                            </span>
+                        </div>
+                        <h2 class="text-primary">₱{{ pet.price }}</h2>
+                    </div>
+                    
+                    <hr>
+                    
+                    <p class="card-text">
+                        <strong><i class="fas fa-tag me-2"></i>Species:</strong> {{ pet.species }}<br>
+                        <strong><i class="fas fa-layer-group me-2"></i>Category:</strong> {{ pet.category.name }}<br>
+                        <strong><i class="fas fa-user me-2"></i>Breeder:</strong> 
+                        <a href="{% url 'seller_detail' pet.seller.id %}">{{ pet.seller.user.username }}</a><br>
+                        {% if pet.age %}
+                        <strong><i class="fas fa-birthday-cake me-2"></i>Age:</strong> {{ pet.age }}<br>
+                        {% endif %}
+                        <strong><i class="fas fa-calendar me-2"></i>Listed:</strong> {{ pet.created_at|date:"M d, Y" }}
+                    </p>
+                    
+                    <h5 class="mt-4">Description</h5>
+                    <p class="card-text">{{ pet.description }}</p>
+                    
+                    {% if pet.seller.license_number %}
+                    <div class="alert alert-info mt-3">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        <strong>Verified Breeder:</strong> License #{{ pet.seller.license_number }}
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-grid gap-2 d-md-flex mt-4">
+                        {% if pet.status == 'available' and user.is_authenticated %}
+                        <a href="{% url 'add_to_cart' pet.id %}" class="btn btn-primary-custom btn-lg">
+                            <i class="fas fa-cart-plus me-2"></i>Add to Cart
+                        </a>
+                        {% elif not user.is_authenticated %}
+                        <a href="{% url 'login' %}?next={% url 'pet_detail' pet.id %}" class="btn btn-primary-custom btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login to Purchase
+                        </a>
+                        {% endif %}
+                        <a href="{% url 'seller_detail' pet.seller.id %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-store me-2"></i>View Breeder
+                        </a>
+                    </div>
+                    
+                    {% if pet.status != 'available' %}
+                    <div class="alert alert-warning mt-3">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        This pet is currently {{ pet.status }}.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Breeder Info Card -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary-custom text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-store me-2"></i>About the Breeder
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5>{{ pet.seller.user.username }}</h5>
+                            {% if pet.seller.license_number %}
+                            <p><strong>License:</strong> {{ pet.seller.license_number }}</p>
+                            {% endif %}
+                            <p>{{ pet.seller.bio|default:"No description provided." }}</p>
+                            <a href="{% url 'seller_detail' pet.seller.id %}" class="btn btn-outline-primary">
+                                View All Pets from This Breeder
+                            </a>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-user-circle fa-4x text-muted mb-3"></i>
+                                    <h6>Contact Breeder</h6>
+                                    {% if pet.seller.phone %}
+                                    <p><i class="fas fa-phone me-2"></i>{{ pet.seller.phone }}</p>
+                                    {% endif %}
+                                    {% if pet.seller.user.email %}
+                                    <p><i class="fas fa-envelope me-2"></i>{{ pet.seller.user.email }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}FAQ - ExotiCare{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Frequently Asked Questions</h1>
+    
+    <div class="accordion" id="faqAccordion">
+        <!-- Question 1 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    What exotic pets are legal to buy and sell?
+                </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    We only allow pets that are legal in your jurisdiction. Common legal exotic pets include certain species of reptiles, birds, amphibians, and small mammals. Always check your local laws before purchasing.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Question 2 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    How are breeders verified?
+                </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    All breeders must provide valid licenses, which we verify with local authorities. We also conduct background checks and require references from veterinary professionals.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Question 3 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    What payment methods do you accept?
+                </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Currently, we support cash on delivery and bank transfers. We're working on implementing secure online payment options in the future.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Question 4 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                    How are animals transported?
+                </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Animals are transported using species-appropriate methods by licensed animal transporters. All transport complies with animal welfare regulations.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Question 5 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                    Can I return a pet if there are issues?
+                </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Each breeder has their own return policy. We encourage buyers to discuss this before purchase. We mediate any disputes to ensure fair outcomes for both parties and the animal's welfare.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Question 6 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                    How do I become a verified breeder?
+                </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    <ol>
+                        <li>Register as a seller on our platform</li>
+                        <li>Submit your breeding licenses and certifications</li>
+                        <li>Provide veterinary references</li>
+                        <li>Pass our facility inspection (if required)</li>
+                        <li>Agree to our ethical breeding standards</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5">
+        <p class="lead">Still have questions?</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary-custom">
+            <i class="fas fa-question-circle me-2"></i>Contact Support
+        </a>
+    </div>
+</div>
+{% endblock %}

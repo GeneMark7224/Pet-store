@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ guide.title }} - Care Guide{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'care_guides' %}">Care Guides</a></li>
+                    <li class="breadcrumb-item active">{{ guide.title }}</li>
+                </ol>
+            </nav>
+            
+            <article>
+                <header class="mb-4">
+                    <h1 class="display-6">{{ guide.title }}</h1>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <div>
+                            <span class="badge bg-primary me-2">{{ guide.category.name }}</span>
+                            <span class="text-muted">
+                                <i class="fas fa-user me-1"></i>{{ guide.author.user.username }}
+                                <i class="fas fa-eye ms-3 me-1"></i>{{ guide.views }} views
+                            </span>
+                        </div>
+                        <div class="text-muted small">
+                            Updated: {{ guide.updated_at|date:"F d, Y" }}
+                        </div>
+                    </div>
+                </header>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="content">
+                            {{ guide.content|linebreaks }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-exclamation-circle me-2"></i>Important Disclaimer</h5>
+                    <p class="mb-0">
+                        This guide provides general information only. Always consult with a veterinarian 
+                        specializing in exotic pets for specific care advice. Laws regarding exotic pet 
+                        ownership vary by location.
+                    </p>
+                </div>
+                
+                <div class="d-flex justify-content-between mt-5">
+                    <a href="{% url 'care_guides' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Guides
+                    </a>
+                    <div class="text-muted">
+                        <i class="fas fa-share-alt me-2"></i>
+                        Share this guide with fellow pet owners
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</div>
+
+<style>
+    .content {
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    
+    .content h2, .content h3, .content h4 {
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary-color);
+    }
+    
+    .content ul, .content ol {
+        padding-left: 2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .content p {
+        margin-bottom: 1rem;
+    }
+</style>
+{% endblock %}

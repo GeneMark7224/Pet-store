@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Exotic Pets Marketplace{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-4">Welcome to ExotiCare</h1>
+        <p class="lead mb-4">Your trusted marketplace for exotic pets and breeding services. Ethical. Responsible. Licensed.</p>
+        <a href="{% url 'pet_list' %}" class="btn btn-light btn-lg me-3">
+            <i class="fas fa-search me-2"></i>Browse Pets
+        </a>
+        <a href="{% url 'care_guides' %}" class="btn btn-outline-light btn-lg">
+            <i class="fas fa-book me-2"></i>Care Guides
+        </a>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-md-4">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt fa-2x text-white"></i>
+                </div>
+                <h4>Verified Sellers</h4>
+                <p>All breeders are licensed and verified to ensure ethical practices.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-icon">
+                    <i class="fas fa-graduation-cap fa-2x text-white"></i>
+                </div>
+                <h4>Educational Resources</h4>
+                <p>Comprehensive care guides for responsible pet ownership.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-icon">
+                    <i class="fas fa-heart fa-2x text-white"></i>
+                </div>
+                <h4>Animal Welfare</h4>
+                <p>We prioritize the health and wellbeing of all animals.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Pets -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Featured Pets</h2>
+        <div class="row">
+            {% for pet in featured_pets %}
+            <div class="col-md-4 mb-4">
+                <div class="card pet-card h-100">
+                    {% if pet.image %}
+                    <img src="{{ pet.image.url }}" class="card-img-top" alt="{{ pet.name }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <img src="https://via.placeholder.com/300x200?text=No+Image" class="card-img-top" alt="No image">
+                    {% endif %}
+                    <div class="pet-status status-{{ pet.status }}">{{ pet.status|title }}</div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ pet.name }}</h5>
+                        <p class="card-text">
+                            <i class="fas fa-tag me-1"></i> {{ pet.species }}<br>
+                            <i class="fas fa-layer-group me-1"></i> {{ pet.category.name }}<br>
+                            <i class="fas fa-user me-1"></i> {{ pet.seller.user.username }}
+                        </p>
+                        <p class="card-text">{{ pet.description|truncatewords:20 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5 text-primary">₱{{ pet.price }}</span>
+                            <a href="{% url 'pet_detail' pet.id %}" class="btn btn-primary-custom">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="lead">No featured pets available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'pet_list' %}" class="btn btn-outline-primary">View All Pets</a>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Browse by Category</h2>
+        <div class="row">
+            {% for category in categories %}
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="category-icon mb-3">
+                        <i class="{{ category.icon_class }}"></i>
+                    </div>
+                    <h5>{{ category.name }}</h5>
+                    <a href="{% url 'pet_list' %}?category={{ category.id }}" class="btn btn-outline-primary btn-sm">Browse</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Care Guides -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Latest Care Guides</h2>
+        <div class="row">
+            {% for guide in guides %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ guide.title }}</h5>
+                        <p class="card-text">
+                            <i class="fas fa-layer-group me-1"></i> {{ guide.category.name }}<br>
+                            <i class="fas fa-eye me-1"></i> {{ guide.views }} views
+                        </p>
+                        <p class="card-text">{{ guide.content|truncatewords:30 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'guide_detail' guide.id %}" class="btn btn-outline-primary">Read More</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="lead">No care guides available yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{% url 'care_guides' %}" class="btn btn-primary-custom">View All Guides</a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary-custom text-white">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Find Your Exotic Companion?</h2>
+        <p class="lead mb-4">Join our community of responsible pet owners and ethical breeders.</p>
+        {% if not user.is_authenticated %}
+        <a href="{% url 'register' %}" class="btn btn-light btn-lg me-3">Sign Up Free</a>
+        {% endif %}
+        <a href="{% url 'seller_directory' %}" class="btn btn-outline-light btn-lg">Find a Breeder</a>
+    </div>
+</section>
+{% endblock %}
